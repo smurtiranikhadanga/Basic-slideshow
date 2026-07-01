@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  background: #222;
+  background: #23204e;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -14,4 +14,22 @@ img {
   border-radius: 10px;
   cursor: pointer;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.container{
+    text-align:center;
+}
+.buttons{
+    margin-top:20px;
+}
+button{
+    padding:10px 20px;
+    margin:0 8px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{
+    transform:scale(1.08);
 }

@@ -7,20 +7,55 @@ const images = [
 ];
 
 const slide = document.getElementById("slide");
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const restartBtn = document.getElementById("restartBtn");
+
 let index = 0;
 let intervalId = null;
 
-slide.addEventListener("click", function () {
-  
-  if (intervalId) {
+// Display first image
+slide.src = images[index];
+
+startBtn.addEventListener("click", function () {
+
+    // Prevent multiple intervals
+    if (intervalId !== null) {
+        return;
+    }
+    intervalId = setInterval(function () {
+        setTimeout(function () {
+            index++;
+            if (index === images.length) {
+                index = 0;
+            }
+            slide.src = images[index];
+        }, 300);
+    }, 2000);
+});
+
+// STOP BUTTON
+stopBtn.addEventListener("click", function () {
     clearInterval(intervalId);
     intervalId = null;
-    return;
-  }
+});
 
-  
-  intervalId = setInterval(function () {
-    index = (index + 1) % images.length;
+// RESTART BUTTON
+restartBtn.addEventListener("click", function () {
+    // Stop previous slideshow
+    clearInterval(intervalId);
+    // Reset values
+    intervalId = null;
+    index = 0;
     slide.src = images[index];
-  }, 900);
+    // Start again
+    intervalId = setInterval(function () {
+        setTimeout(function () {
+            index++;
+            if (index === images.length) {
+                index = 0;
+            }
+            slide.src = images[index];
+        }, 300);
+    }, 2000);
 });
